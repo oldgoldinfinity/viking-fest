@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Texas Viking Festival</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0a09">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Viking Fest">
+<meta name="robots" content="noindex">
+<style>
+  html, body { margin: 0; height: 100%; background: #0b0a09; overflow: hidden; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #0b0a09; }
+  #wait { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; color: #c98a4b; font: 600 11px/1 -apple-system, system-ui, sans-serif; letter-spacing: .3em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<div id="wait">Texas Viking Festival</div>
+<iframe id="app" title="Texas Viking Festival" allow="clipboard-write"></iframe>
+<script>
+  // Dark wrapper for the crew app (Google's own page can't set a dark status bar). The app sends this page its
+  // sign-in (locked to this device) so reopening from the home screen stays signed in. Nothing else is stored.
+  var APP = 'https://script.google.com/macros/s/AKfycbxOzGs1te-kL9Gx-lDu-6nvgLuooop83pXqTUdOR577kWUYIjNo_S3sbwHmNS-Rr4qYkw/exec', KEY = 'vfs_login';
+  function get() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
+  function put(v) { try { v ? localStorage.setItem(KEY, JSON.stringify(v)) : localStorage.removeItem(KEY); } catch (e) {} }
+  var s = get(), q = ['w=1'];
+  if (s && s.t) q.push('t=' + encodeURIComponent(s.t)); if (s && s.s) q.push('s=' + encodeURIComponent(s.s));
+  document.getElementById('app').src = APP + '?' + q.join('&');
+  window.addEventListener('message', function (e) {
+    if (!/\.googleusercontent\.com$|^https:\/\/script\.google\.com$/.test(new URL(e.origin).hostname) && e.origin !== 'https://script.google.com') return;
+    var d = e.data || {};
+    if (d.vfs === 'login') put(d.t ? {t: d.t, s: d.s || null} : null);
+    if (d.vfs === 'reload') location.reload();
+  });
+  document.getElementById('app').addEventListener('load', function () { var w = document.getElementById('wait'); if (w) w.remove(); });
+</script>
+</body>
+</html>
