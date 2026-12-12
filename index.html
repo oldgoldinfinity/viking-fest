@@ -16,7 +16,10 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <style>
   html, body { margin: 0; height: 100%; background: #0b0a09; overflow: hidden; }
-  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #0b0a09; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #0b0a09; opacity: 0; transition: opacity .45s ease; }
+  iframe.ready { opacity: 1; }
+  #wait img { animation: breathe 1.8s ease-in-out infinite; } #wait.gone { opacity: 0; transition: opacity .4s ease; }
+  @keyframes breathe { 0%, 100% { opacity: .55; transform: scale(.97); } 50% { opacity: .95; transform: scale(1); } }
   #wait { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; color: #c98a4b; font: 600 11px/1 -apple-system, system-ui, sans-serif; letter-spacing: .3em; text-transform: uppercase; }
 </style>
 </head>
@@ -37,8 +40,11 @@
     var d = e.data || {};
     if (d.vfs === 'login') put(d.t ? {t: d.t, s: d.s || null} : null);
     if (d.vfs === 'reload') location.reload();
+    if (d.vfs === 'ready') show();
   });
-  document.getElementById('app').addEventListener('load', function () { var w = document.getElementById('wait'); if (w) w.remove(); });
+  // Google's page paints white before the app draws: keep it hidden until the app says it's ready (fallback 8 s).
+  function show() { var f = document.getElementById('app'), w = document.getElementById('wait'); f.classList.add('ready'); if (w) { w.classList.add('gone'); setTimeout(function () { w.remove(); }, 450); } }
+  setTimeout(show, 8000);
 </script>
 </body>
 </html>
