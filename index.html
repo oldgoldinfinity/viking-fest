@@ -41,6 +41,15 @@
     if (d.vfs === 'login') put(d.t ? {t: d.t, s: d.s || null} : null);
     if (d.vfs === 'reload') location.reload();
     if (d.vfs === 'ready') show();
+    if (d.vfs === 'download' && d.data) {          // the app hands us a file (phones block downloads inside embedded pages)
+      var url = URL.createObjectURL(new Blob([d.data], {type: d.mime || 'application/octet-stream'})), a = document.createElement('a');
+      a.href = url; a.download = d.name || 'download'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+    }
+    if (d.vfs === 'print' && d.html) {
+      var f = document.createElement('iframe'); f.style.cssText = 'position:fixed;width:0;height:0;border:0;opacity:0'; document.body.appendChild(f);
+      f.contentDocument.open(); f.contentDocument.write(d.html); f.contentDocument.close();
+      setTimeout(function () { f.contentWindow.focus(); f.contentWindow.print(); setTimeout(function () { f.remove(); }, 2000); }, 300);
+    }
   });
   // Google's page paints white before the app draws: keep it hidden until the app says it's ready (fallback 8 s).
   function show() { var f = document.getElementById('app'), w = document.getElementById('wait'); f.classList.add('ready'); if (w) { w.classList.add('gone'); setTimeout(function () { w.remove(); }, 450); } }
