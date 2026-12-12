@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Texas Viking Festival</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0b0a09">
 <meta name="color-scheme" content="dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <style>
-  html, body { margin: 0; height: 100%; background: #0b0a09; overflow: hidden; overscroll-behavior: none; position: fixed; inset: 0; }
+  html, body { margin: 0; height: 100%; background: #0b0a09; overflow: hidden; overscroll-behavior: none; position: fixed; inset: 0; touch-action: none; -webkit-text-size-adjust: 100%; }   /* a solid app: no zoom */
   iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #0b0a09; opacity: 0; transition: opacity .45s ease; }
   iframe.ready { opacity: 1; }
   /* same geometry as the app's intro (logo 150px, gap 16, title 28px, gap 16, line 1px) so the hand-off doesn't move */
@@ -43,6 +43,8 @@
 <iframe id="app" title="Texas Viking Festival" allow="clipboard-write"></iframe>
 <div id="cam" aria-hidden="true"><video id="camv" playsinline muted autoplay></video><div class="vf"><i></i><i></i><i></i><i></i></div><div class="fx"></div></div>
 <script>
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (n) { document.addEventListener(n, function (e) { e.preventDefault(); }, {passive: false}); });   // no pinch zoom
+  document.addEventListener('touchmove', function (e) { if (e.touches.length > 1) e.preventDefault(); }, {passive: false});
   // Dark wrapper for the crew app (Google's own page can't set a dark status bar). The app sends this page its
   // sign-in (locked to this device) so reopening from the home screen stays signed in. Nothing else is stored.
   var APP = 'https://script.google.com/macros/s/AKfycbxOzGs1te-kL9Gx-lDu-6nvgLuooop83pXqTUdOR577kWUYIjNo_S3sbwHmNS-Rr4qYkw/exec', KEY = 'vfs_login';
